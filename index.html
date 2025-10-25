@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home - Gestión de Empresa</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- NAVBAR -->
+  <nav class="fixed top-0 left-0 right-0 bg-blue-600 text-white shadow-md z-50">
+    <div class="max-w-6xl mx-auto flex justify-between items-center px-6 py-3">
+    <img src="hello.png" alt="Logo de la Empresa" class="h-8" style="width: 100px; height: 30px;">
+<div class="space-x-6 text-sm font-medium">
+        <a href="index.html" class="underline font-semibold">Inicio</a> 
+        <a href="stock.html" class="hover:underline">Stock</a>
+        <a href="turnos.html" class="hover:underline">Turnos</a>
+        <a href="historialTurnos.html" class="hover:underline">Historial de Turnos</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-24 px-4 pb-10 max-w-5xl mx-auto">
+    <h2 class="text-4xl font-bold text-center mb-8">Bienvenido a la Gestión de la Empresa</h2>
+    <div class="grid md:grid-cols-2 gap-6">
+      <a href="stock.html" class="bg-white shadow-md rounded-2xl p-6 flex flex-col items-center justify-center hover:scale-105 transition transform">
+        <h3 class="text-xl font-semibold mb-2">Gestionar Stock</h3>
+        <p class="text-gray-600 text-center">Agregar, editar y eliminar productos de la empresa</p>
+      </a>
+      <a href="turnos.html" class="bg-white shadow-md rounded-2xl p-6 flex flex-col items-center justify-center hover:scale-105 transition transform">
+        <h3 class="text-xl font-semibold mb-2">Agendar Turnos</h3>
+        <p class="text-gray-600 text-center">Asignar turnos a clientes y controlar productos disponibles</p>
+      </a>
+      <a href="historialTurnos.html" class="bg-white shadow-md rounded-2xl p-6 flex flex-col items-center justify-center hover:scale-105 transition transform">
+        <h3 class="text-xl font-semibold mb-2">Historial de Turnos</h3>
+        <p class="text-gray-600 text-center">Ver y gestionar el historial de turnos agendados</p>
+      </a>
+    </div>
+  </main>
+</body>
+</html>
+

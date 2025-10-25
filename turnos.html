@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de Turnos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+<nav class="fixed top-0 left-0 right-0 bg-blue-600 text-white shadow-md z-50">
+    <div class="max-w-6xl mx-auto flex justify-between items-center px-6 py-3">
+    <img src="hello.png" alt="Logo de la Empresa" class="h-8" style="width: 100px; height: 30px;">
+      <div class="space-x-6 text-sm font-medium">
+        <a href="index.html" class="hover:underline opacity-90 hover:opacity-100">Inicio</a>
+        <a href="stock.html" class="hover:underline opacity-90 hover:opacity-100">Stock</a>
+        <a href="turnos.html" class="underline font-semibold">Turnos</a>
+        <a href="historialTurnos.html" class="hover:underline opacity-90 hover:opacity-100">Historial de Turnos</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-24 px-4 pb-10 max-w-5xl mx-auto">
+    <h2 class="text-3xl font-bold mb-6 text-center">Agendar Turnos</h2>
+
+    <!-- FORMULARIO DE TURNO -->
+    <div class="bg-white rounded-xl shadow p-4 mb-6">
+      <div class="grid sm:grid-cols-2 gap-4 mb-4">
+         <!-- Nombre -->
+        <div>
+          <input id="nombrePersona" type="text" placeholder="Nombre del cliente" class="border p-2 rounded w-full">
+        </div>
+
+        <!-- Empresa -->
+        <div>
+          <select id="empresa" class="border p-2 rounded w-full">
+            <option value="">Seleccionar página</option>
+            <option value="Hello">Hello iPhone</option>
+            <option value="iPhoneBA">iPhone BsAs</option>
+            <option value="iPhone_Store_BA">iPhone Store BA</option>
+          </select>
+        </div>
+
+        <!-- Día -->
+        <div>
+          <select id="dia" class="border p-2 rounded w-full">
+            <option value="">Seleccionar día</option>
+            <option>Lunes</option>
+            <option>Martes</option>
+            <option>Miércoles</option>
+            <option>Jueves</option>
+            <option>Viernes</option>
+            <option>Sábado</option>
+          </select>
+        </div>
+
+        <!-- Hora -->
+        <div>
+          <select id="hora" class="border p-2 rounded w-full">
+            <option value="">Seleccionar hora</option>
+          </select>
+        </div>
+
+       
+      </div>
+
+      <!-- AGREGAR PRODUCTOS AL TURNO -->
+      <div class="bg-gray-50 p-4 rounded mb-4">
+        <div class="grid sm:grid-cols-3 gap-2 mb-2">
+          <select id="productoNombre" class="border p-2 rounded w-full">
+            <option value="">Seleccionar producto</option>
+          </select>
+
+          <select id="productoCapacidad" class="border p-2 rounded w-full">
+            <option value="">Seleccionar capacidad</option>
+          </select>
+
+          <select id="productoColor" class="border p-2 rounded w-full">
+            <option value="">Seleccionar color</option>
+          </select>
+        </div>
+        <button id="agregarProducto" class="bg-blue-600 text-white p-2 rounded hover:bg-blue-700 transition mb-2">Agregar Producto</button>
+
+        <!-- LISTA DE PRODUCTOS SELECCIONADOS -->
+        <ul id="listaProductos" class="border p-2 rounded bg-white max-h-40 overflow-y-auto"></ul>
+      </div>
+
+      <button id="agregarTurno" class="bg-green-600 text-white p-2 rounded hover:bg-green-700 transition w-full">
+        Agregar Turno
+      </button>
+    </div>
+
+    <!-- TABLA DE TURNOS -->
+    <div class="overflow-x-auto bg-white rounded-lg shadow">
+      <table class="w-full border rounded-lg text-sm">
+        <thead class="bg-gray-100 text-left">
+          <tr>
+            <th class="p-2 border">Nombre</th>
+            <th class="p-2 border">Página</th>
+            <th class="p-2 border">Día</th>
+            <th class="p-2 border">Hora</th>
+            <th class="p-2 border">Productos</th>
+            <th class="p-2 border">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-turnos"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <script src="turnos.js"></script>
+</body>
+</html>

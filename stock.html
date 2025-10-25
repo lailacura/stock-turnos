@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestión de Stock</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-800">
+   <nav class="fixed top-0 left-0 right-0 bg-blue-600 text-white shadow-md z-50">
+    <div class="max-w-6xl mx-auto flex justify-between items-center px-6 py-3">
+    <img src="hello.png" alt="Logo de la Empresa" class="h-8" style="width: 100px; height: 30px;">
+      <div class="space-x-6 text-sm font-medium">
+        <a href="index.html" class="hover:underline opacity-90 hover:opacity-100">Inicio</a>
+        <a href="stock.html" class="underline font-semibold">Stock</a>
+        <a href="turnos.html" class="hover:underline opacity-90 hover:opacity-100">Turnos</a>
+        <a href="historialTurnos.html" class="hover:underline opacity-90 hover:opacity-100">Historial de Turnos</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="pt-24 px-4 pb-10 max-w-5xl mx-auto">
+    <h2 class="text-3xl font-bold mb-6 text-center">Gestión de Stock</h2>
+
+    <!-- FORMULARIO -->
+    <div class="bg-white rounded-xl shadow p-4 mb-6">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- Producto -->
+        <div>
+          <select id="nombre" class="border p-2 rounded w-full">
+            <option value="">Seleccionar producto</option>
+            <optgroup label="iPhone">
+              <option>iPhone 13</option>
+              <option>iPhone 13 Pro</option>
+              <option>iPhone 13 Pro Max</option>
+              <option>iPhone 14</option>
+              <option>iPhone 14 Plus</option>
+              <option>iPhone 14 Pro</option>
+              <option>iPhone 14 Pro Max</option>
+              <option>iPhone 15</option>
+              <option>iPhone 15 Plus</option>
+              <option>iPhone 15 Pro</option>
+              <option>iPhone 15 Pro Max</option>
+              <option>iPhone 16</option>
+              <option>iPhone 16 Plus</option>
+              <option>iPhone 16 Pro Max</option>
+              <option>iPhone 16e</option>
+              <option>iPhone 17</option>
+              <option>iPhone 17 Air</option>
+              <option>iPhone 17 Pro</option>
+              <option>iPhone 17 Pro Max</option>
+            </optgroup>
+            <optgroup label="iPad">
+              <option>iPad Mini</option>
+              <option>iPad Air 11&quot; M3</option>
+              <option>iPad Air 13&quot; M3</option>
+              <option>iPad Air 11&quot; M2</option>
+              <option>iPad Air 13&quot; M2</option>
+              <option>iPad Pro M5 11&quot;</option>
+              <option>iPad Pro M5 13&quot;</option>
+            </optgroup>
+            <optgroup label="MacBook">
+              <option>MacBook Air M3 13&quot;</option>
+              <option>MacBook Air M3 15&quot;</option>
+              <option>MacBook Air M4 13&quot;</option>
+              <option>MacBook Air M4 15&quot;</option>
+              <option>MacBook Pro M4 14&quot;</option>
+              <option>MacBook Pro M4 16&quot;</option>
+            </optgroup>
+            <option value="otro">Otro...</option>
+          </select>
+          <input id="nombrePersonalizado" type="text" placeholder="Escribir nombre del producto" class="border p-2 rounded w-full mt-2 hidden">
+        </div>
+
+        <!-- Capacidad -->
+        <select id="capacidad" class="border p-2 rounded w-full">
+          <option value="">Capacidad</option>
+          <option>64 GB</option>
+          <option>128 GB</option>
+          <option>256 GB</option>
+          <option>512 GB</option>
+          <option>1 TB</option>
+          <option>2 TB</option>
+          <option>4 TB</option>
+        </select>
+
+        <!-- Color -->
+        <select id="color" class="border p-2 rounded w-full">
+          <option value="">Color</option>
+        <option>Red</option>
+        <option>White</option>
+        <option>Black</option>
+        <option>Blue</option>
+        <option>Pink</option>
+        <option>Purple</option>
+        <option>Green</option>
+        <option>Yellow</option>
+        <option>Natural</option>
+        <option>Desert</option>
+        <option>Silver</option>
+        <option>Gold</option>
+        <option>Cosmic Orange</option>
+        <option>Space Gray</option>
+        <option>Starlight</option>
+        <option>Sage</option>
+        <option>Lightblue</option>
+        <option>Sky Blue</option>
+        <option>Midnight</option>
+        <option>Space Black</option>
+        <option>Mist Blue</option>
+        <option>Lavander</option>
+        <option>Deep Blue</option>
+        </select>
+
+        <!-- Precio -->
+        <input id="precio" type="number" placeholder="Precio (USD)" min="0" class="border p-2 rounded w-full" />
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4 mt-4">
+        <input id="cantidad" type="number" placeholder="Cantidad" min="0" class="border p-2 rounded w-full" />
+        <button id="agregar" class="bg-blue-600 text-white p-2 rounded hover:bg-blue-700 transition w-full">
+          Agregar
+        </button>
+      </div>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-3 gap-3">
+      <input id="busqueda" type="text" placeholder="Buscar producto..." class="border p-2 rounded w-full sm:w-1/2" />
+      <select id="orden" class="border p-2 rounded w-full sm:w-48">
+        <option value="nombre-asc">Ordenar A-Z</option>
+        <option value="nombre-desc">Ordenar Z-A</option>
+        <option value="cantidad-asc">Cantidad ascendente</option>
+        <option value="cantidad-desc">Cantidad descendente</option>
+      </select>
+    </div>
+
+    <!-- TABLA -->
+    <div class="overflow-x-auto bg-white rounded-lg shadow">
+      <table class="w-full border rounded-lg text-sm">
+        <thead class="bg-gray-100 text-left">
+          <tr>
+            <th class="p-2 border">Producto</th>
+            <th class="p-2 border">Capacidad</th>
+            <th class="p-2 border">Color</th>
+            <th class="p-2 border">Cantidad</th>
+            <th class="p-2 border">Precio (USD)</th>
+            <th class="p-2 border">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tabla-stock"></tbody>
+      </table>
+    </div>
+
+    <!-- BOTÓN DESCARGAR -->
+    <div class="flex justify-end mt-4">
+      <button id="descargar" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 transition">
+        Descargar lista
+      </button>
+    </div>
+  </section>
+
+  <script src="stock.js"></script>
+</body>
+</html>
+
